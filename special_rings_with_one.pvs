@@ -1,0 +1,43 @@
+%% -----------------------------------------------------------------------------
+%% Special Classes of Rings with Identity
+%% -----------------------------------------------------------------------------
+
+special_rings_with_one [T: TYPE+, +, *: [T, T -> T], zero, one: T]: THEORY
+BEGIN
+
+  ASSUMING
+    IMPORTING ring_with_one_def[T, +, *, zero, one]
+    fullset_is_ring: ASSUMPTION ring_with_one?(fullset[T])
+  ENDASSUMING
+
+  IMPORTING idempotent_def[T, *],
+            nilpotent_def[T, +, *, zero, one],
+            ring_ideal_def[T, +, *, zero]
+
+  R: VAR (ring_with_one?)
+  e: VAR T
+  a, b: VAR T
+
+  left_semicentral_idempotent?(R)(e): bool =
+    idempotent?[T, *](R)(e) AND FORALL (r: (R)): e * r * e = r * e
+
+  right_semicentral_idempotent?(R)(e): bool =
+    idempotent?[T, *](R)(e) AND FORALL (r: (R)): e * r * e = e * r
+
+  semicentral_idempotent?(R)(e): bool =
+    left_semicentral_idempotent?(R)(e) OR right_semicentral_idempotent?(R)(e)
+
+  central_idempotent?(R)(e): bool =
+    left_semicentral_idempotent?(R)(e) AND right_semicentral_idempotent?(R)(e)
+
+  abelian_ring?(R): bool =
+    FORALL (e: T): idempotent?[T, *](R)(e) IMPLIES central_idempotent?(R)(e)
+
+  semicentral_reduced?(R): bool =
+    FORALL (e: T): semicentral_idempotent?(R)(e) IMPLIES (e = zero OR e = one)
+
+  prime_ring_with_one?(R): bool =
+    FORALL (a, b: T):
+      (FORALL (r: T): a * r * b = zero) IMPLIES (a = zero OR b = zero)
+
+END special_rings_with_one

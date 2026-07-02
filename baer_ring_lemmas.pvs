@@ -1,0 +1,71 @@
+%% -----------------------------------------------------------------------------
+%% Theorems about Baer-type Rings
+%% -----------------------------------------------------------------------------
+
+baer_ring_lemmas [T: TYPE+, +, *: [T, T -> T], zero, one: T]: THEORY
+BEGIN
+
+  ASSUMING
+    IMPORTING ring_with_one_def[T, +, *, zero, one]
+    fullset_is_ring: ASSUMPTION ring_with_one?(fullset[T])
+  ENDASSUMING
+
+  IMPORTING baer_ring_def[T, +, *, zero, one],
+            special_rings_with_one[T, +, *, zero, one],
+            special_subrings[T, +, *, zero],
+            nilpotent_def[T, +, *, zero, one]
+
+  R: VAR (ring_with_one?)
+  e: VAR T
+
+  baer_quasi_baer: THEOREM
+    (abelian_ring?(R) AND baer_ring?(R)) IFF
+    (reduced_ring?(R) AND quasi_baer_ring?(R))
+
+  rickart_pq_baer_right: THEOREM
+    (abelian_ring?(R) AND right_rickart_ring?(R)) IFF
+    (reduced_ring?(R) AND right_pq_baer_ring?(R))
+
+  rickart_pq_baer_left: THEOREM
+    (abelian_ring?(R) AND left_rickart_ring?(R)) IFF
+    (reduced_ring?(R) AND left_pq_baer_ring?(R))
+
+  rickart_pq_baer: THEOREM
+    (abelian_ring?(R) AND rickart_ring?(R)) IFF
+    (reduced_ring?(R) AND pq_baer_ring?(R))
+
+  baer_corners: THEOREM
+    baer_ring?(R) IFF
+    FORALL (e: T): idempotent?[T, *](R)(e) IMPLIES
+      baer_ring?[T, +, *, zero, e](corner(R)(e))
+
+  rickart_corners: THEOREM
+    rickart_ring?(R) IFF
+    FORALL (e: T): idempotent?[T, *](R)(e) IMPLIES
+      rickart_ring?[T, +, *, zero, e](corner(R)(e))
+
+  quasi_baer_corners: THEOREM
+    quasi_baer_ring?(R) IFF
+    FORALL (e: T): idempotent?[T, *](R)(e) IMPLIES
+      quasi_baer_ring?[T, +, *, zero, e](corner(R)(e))
+
+  quasi_baer_center: THEOREM
+    quasi_baer_ring?(R) IMPLIES
+      baer_ring?[T, +, *, zero, one](ring_center(R))
+
+  rickart_center: THEOREM
+    (left_rickart_ring?(R) OR right_rickart_ring?(R)) IMPLIES
+      rickart_ring?[T, +, *, zero, one](ring_center(R))
+
+  pq_baer_center: THEOREM
+    (left_pq_baer_ring?(R) OR right_pq_baer_ring?(R)) IMPLIES
+      rickart_ring?[T, +, *, zero, one](ring_center(R))
+
+  prime_and_quasi_baer: THEOREM
+    prime_ring_with_one?(R) IFF
+    (quasi_baer_ring?(R) AND semicentral_reduced?(R)) IFF
+    (right_pq_baer_ring?(R) AND semicentral_reduced?(R)) IFF
+    (left_pq_baer_ring?(R) AND semicentral_reduced?(R)) IFF
+    (pq_baer_ring?(R) AND semicentral_reduced?(R))
+
+END baer_ring_lemmas

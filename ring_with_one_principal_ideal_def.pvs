@@ -1,0 +1,39 @@
+%% -----------------------------------------------------------------------------
+%% Principal Ideals in Rings with Identity
+%% -----------------------------------------------------------------------------
+
+ring_with_one_principal_ideal_def [T: TYPE+, +, *: [T, T -> T], zero, one: T]: THEORY
+BEGIN
+
+  ASSUMING
+    IMPORTING ring_with_one_def[T, +, *, zero, one]
+    fullset_is_ring: ASSUMPTION ring_with_one?(fullset[T])
+  ENDASSUMING
+
+  IMPORTING ring_ideal_def[T, +, *, zero]
+
+  R: VAR (ring_with_one?)
+  a: VAR T
+
+  right_principal_ideal_unity(R)(a): set[T] =
+    { t: T | EXISTS (r: (R)): t = a * r }
+
+  left_principal_ideal_unity(R)(a): set[T] =
+    { t: T | EXISTS (r: (R)): t = r * a }
+
+  principal_ideal_unity(R)(a): set[T] =
+    { t: T | EXISTS (r, s: (R)): t = r * a * s }
+
+  right_principal_ideal_is_ideal: LEMMA
+    FORALL (R: (ring_with_one?), a: (R)):
+      right_ideal?(right_principal_ideal_unity(R)(a), R)
+
+  left_principal_ideal_is_ideal: LEMMA
+    FORALL (R: (ring_with_one?), a: (R)):
+      left_ideal?(left_principal_ideal_unity(R)(a), R)
+
+  principal_ideal_is_ideal: LEMMA
+    FORALL (R: (ring_with_one?), a: (R)):
+      ideal?(principal_ideal_unity(R)(a), R)
+
+END ring_with_one_principal_ideal_def

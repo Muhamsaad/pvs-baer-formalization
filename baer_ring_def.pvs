@@ -1,0 +1,108 @@
+%% -----------------------------------------------------------------------------
+%% Baer-type Rings
+%%   - Baer rings
+%%   - Rickart rings
+%%   - Quasi-Baer rings
+%%   - Principally quasi-Baer (p.q.-Baer) rings
+%% -----------------------------------------------------------------------------
+
+baer_ring_def [T: TYPE+, +, *: [T, T -> T], zero, one: T]: THEORY
+BEGIN
+
+  ASSUMING
+    IMPORTING ring_with_one_def[T, +, *, zero, one]
+    fullset_is_ring: ASSUMPTION ring_with_one?(fullset[T])
+  ENDASSUMING
+
+  IMPORTING special_subrings[T, +, *, zero],
+            idempotent_def[T, *],
+            ring_with_one_principal_ideal_def[T, +, *, zero, one],
+            special_rings_with_one[T, +, *, zero, one]
+
+  R: VAR (ring_with_one?)
+  S: VAR set[T]
+  I: VAR (right_ideal?[T, +, *, zero])
+  a: VAR T
+
+  baer_ring?(R): bool =
+    FORALL (S: set[T]):
+      nonempty?(S) AND subset?(S, R) IMPLIES
+        EXISTS (e: T): idempotent?[T, *](R)(e) AND
+          rann(R)(S) = right_principal_ideal_unity(R)(e)
+
+  baer_equiv: LEMMA
+    baer_ring?(R) IFF
+    FORALL (S: set[T]):
+      nonempty?(S) AND subset?(S, R) IMPLIES
+        EXISTS (e: T): idempotent?[T, *](R)(e) AND
+          lann(R)(S) = left_principal_ideal_unity(R)(e)
+
+  right_rickart_ring?(R): bool =
+    FORALL (a: T):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        rann(R)({a}) = right_principal_ideal_unity(R)(e)
+
+  left_rickart_ring?(R): bool =
+    FORALL (a: T):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        lann(R)({a}) = left_principal_ideal_unity(R)(e)
+
+  rickart_ring?(R): bool =
+    right_rickart_ring?(R) AND left_rickart_ring?(R)
+
+  baer_is_rickart: LEMMA
+    baer_ring?(R) IMPLIES rickart_ring?(R)
+
+  quasi_baer_ring?(R): bool =
+    FORALL (I: (right_ideal?[T, +, *, zero](R))):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        rann(R)(I) = right_principal_ideal_unity(R)(e)
+
+  quasi_baer_equiv: LEMMA
+    quasi_baer_ring?(R) IFF
+    (FORALL (I: (left_ideal?[T, +, *, zero](R))):
+       EXISTS (e: T): idempotent?[T, *](R)(e) AND
+         lann(R)(I) = left_principal_ideal_unity(R)(e)) AND
+    (FORALL (I: (ideal?[T, +, *, zero](R))):
+       EXISTS (e: T): idempotent?[T, *](R)(e) AND
+         lann(R)(I) = left_principal_ideal_unity(R)(e)) AND
+    (FORALL (I: (ideal?[T, +, *, zero](R))):
+       EXISTS (e: T): idempotent?[T, *](R)(e) AND
+         rann(R)(I) = right_principal_ideal_unity(R)(e))
+
+  baer_is_quasi_baer: LEMMA
+    baer_ring?(R) IMPLIES quasi_baer_ring?(R)
+
+  right_pq_baer_ring?(R): bool =
+    FORALL (a: T):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        rann(R)(right_principal_ideal_unity(R)(a)) =
+          right_principal_ideal_unity(R)(e)
+
+  left_pq_baer_ring?(R): bool =
+    FORALL (a: T):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        lann(R)(left_principal_ideal_unity(R)(a)) =
+          left_principal_ideal_unity(R)(e)
+
+  pq_baer_ring?(R): bool =
+    right_pq_baer_ring?(R) AND left_pq_baer_ring?(R)
+
+  right_pq_baer_equiv: LEMMA
+    right_pq_baer_ring?(R) IFF
+    FORALL (a: T):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        rann(R)(principal_ideal_unity(R)(a)) =
+          right_principal_ideal_unity(R)(e)
+
+  left_pq_baer_equiv: LEMMA
+    left_pq_baer_ring?(R) IFF
+    FORALL (a: T):
+      EXISTS (e: T): idempotent?[T, *](R)(e) AND
+        lann(R)(principal_ideal_unity(R)(a)) =
+          left_principal_ideal_unity(R)(e)
+
+  quasi_baer_is_pq_baer: LEMMA
+    quasi_baer_ring?(R) IMPLIES pq_baer_ring?(R)
+
+END baer_ring_def

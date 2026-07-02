@@ -1,0 +1,13 @@
+(idempotent_power
+ ("" (SKOSIMP)
+  (("" (INDUCT "n!1")
+    (("1" (GRIND) NIL NIL)
+     ("2" (SKOSIMP)
+      (("2" (EXPAND "power")
+        (("2" (ASSERT)
+          (("2" (REWRITE "associative") (("2" (ASSERT) NIL NIL)) NIL))
+          NIL))
+        NIL))
+      NIL))
+    NIL))
+  NIL))

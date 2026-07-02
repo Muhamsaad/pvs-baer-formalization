@@ -1,0 +1,18 @@
+%% -----------------------------------------------------------------------------
+%% Idempotent Elements (General Definition)
+%% -----------------------------------------------------------------------------
+
+idempotent_def [T: TYPE+, *: [T, T -> T]]: THEORY
+BEGIN
+
+  G: VAR (groupoid?[T, *])
+  e: VAR T
+
+  idempotent?(G)(e): bool = (e * e = e)
+
+  % Lemma: if e is idempotent, then e^n = e for all n >= 1
+  idempotent_power: LEMMA
+    FORALL (G: (groupoid?[T, *]), e: T, n: posnat):
+      idempotent?(G)(e) IMPLIES power(e, n) = e
+
+END idempotent_def

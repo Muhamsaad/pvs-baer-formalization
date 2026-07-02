@@ -1,0 +1,7 @@
+(semicentral_idempotent
+ ("" (SKOSIMP)
+  (("" (PROP) NIL NIL)) NIL))
+
+(central_idempotent
+ ("" (SKOSIMP)
+  (("" (PROP) NIL NIL)) NIL))

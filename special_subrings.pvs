@@ -1,0 +1,50 @@
+%% -----------------------------------------------------------------------------
+%% Special Subrings: Annihilators, Corners, Center
+%% -----------------------------------------------------------------------------
+
+special_subrings [T: TYPE+, +, *: [T, T -> T], zero: T]: THEORY
+BEGIN
+
+  ASSUMING
+    IMPORTING ring_def[T, +, *, zero]
+    fullset_is_ring: ASSUMPTION ring?(fullset[T])
+  ENDASSUMING
+
+  IMPORTING ring_ideal_def[T, +, *, zero],
+            idempotent_def[T, *]
+
+  R: VAR (ring?)
+  S: VAR set[T]
+
+  rann(R)(S): set[T] =
+    { x: T | R(x) AND FORALL (s: (S)): s * x = zero }
+
+  lann(R)(S): set[T] =
+    { x: T | R(x) AND FORALL (s: (S)): x * s = zero }
+
+  ann(R)(S): set[T] =
+    intersection(rann(R)(S), lann(R)(S))
+
+  rann_ideal: LEMMA
+    FORALL (R: ring?, S: set[T]):
+      subset?(S, R) IMPLIES right_ideal?(rann(R)(S), R)
+
+  lann_ideal: LEMMA
+    FORALL (R: ring?, S: set[T]):
+      subset?(S, R) IMPLIES left_ideal?(lann(R)(S), R)
+
+  ring_center(R: ring?): set[T] =
+    { x: T | R(x) AND FORALL (r: (R)): x * r = r * x }
+
+  center_is_subring: LEMMA
+    FORALL (R: ring?): subring?(ring_center(R), R)
+
+  corner(R: (ring_with_one?))(e: (idempotent?[T, *](R))): set[T] =
+    { t: T | EXISTS (r: (R)): t = e * r * e }
+
+  corner_is_subring: LEMMA
+    FORALL (R: (ring_with_one?), e: (idempotent?[T, *](R))):
+      subring?[T, +, *, zero](corner(R)(e), R) AND
+      FORALL (t: (corner(R)(e))): e * t = t AND t * e = t
+
+END special_subrings
